@@ -12,7 +12,9 @@ license = {text = "MIT"}
 dependencies = []
 
 [project.optional-dependencies]
-llm = ["anthropic"]
+claude = ["anthropic"]
+gemini = ["google-genai"]
+llm = ["anthropic", "google-genai"]
 dev = ["pytest"]
 
 [project.scripts]

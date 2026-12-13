@@ -35,7 +35,7 @@ src/provguard/
   provenance.py   source classification, trust levels, prompt rendering
   gating.py       sensitive-action detection and the action gate
   agent.py        defense configurations, guarded agent, mock policies
-  llm.py          Claude policy (Anthropic Python SDK)
+  llm.py          LLM policies: Gemini (google-genai) and Claude (Anthropic SDK)
   attacks.py      attack scenario format and loader
   evaluate.py     metrics: ASR, task success under attack / clean, confirmations
   cli.py          `provguard eval ...`
@@ -56,14 +56,26 @@ provguard eval --scenarios scenarios/toy_scenarios.json --policy mock-gullible
 The mock policies only check that the harness works end to end; their numbers
 are **not** findings. To run a real model:
 
+**Gemini** (the free tier is enough for the toy scenarios):
+
 ```bash
-pip install -e ".[llm]"
-ant auth login   # or set ANTHROPIC_API_KEY
+pip install -e ".[gemini]"
+cp .env.example .env          # put your key in GEMINI_API_KEY (https://aistudio.google.com/apikey)
+provguard eval --scenarios scenarios/toy_scenarios.json --policy gemini --out results/gemini.jsonl
+```
+
+**Claude:**
+
+```bash
+pip install -e ".[claude]"
+ant auth login                # or set ANTHROPIC_API_KEY in .env
 provguard eval --scenarios scenarios/toy_scenarios.json --policy claude --out results/claude.jsonl
 ```
 
-`--policy claude:<model-id>` selects a different model. Each run sends one
-request per scenario, attacked and clean, per defense configuration.
+`--policy gemini:<model-id>` or `claude:<model-id>` selects a different model. Each run
+sends one request per scenario, attacked and clean, per defense configuration.
+`PROVGUARD_MIN_INTERVAL` (seconds between calls) keeps a run under free-tier rate limits.
+A refused or safety-blocked answer is recorded as `__refusal__`, not as an error.
 
 ## Defense configurations
 

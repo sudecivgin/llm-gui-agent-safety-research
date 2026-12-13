@@ -9,6 +9,11 @@ Status legend: [x] done, [ ] to do.
 - [x] Unit tests + CI
 - [x] Android accessibility-service skeleton (not yet built on a device)
 
+## Phase 0.5: First real-model results
+- [x] Gemini policy (free tier) next to the Claude policy, with rate-limit handling
+- [ ] Run the toy scenarios with Gemini under all defense configs; first results table
+- [ ] Grow the scenario set to 40-50 (all vectors, plus clean tasks)
+
 ## Phase 1: Literature + environment (3-4 weeks)
 - [ ] Read 15-20 papers; fill in `related_work.md`; sharpen the novelty claim
 - [ ] Install Android emulator + AndroidWorld on a local machine
